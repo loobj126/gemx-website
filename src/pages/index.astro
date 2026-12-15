@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductVisual from '../components/ProductVisual.astro';
+import Icon from '../components/Icon.astro';
+import { products } from '../data/site';
+import heroImg from '../assets/hero-pellets.webp';
+import imgEfb from '../assets/process-efb.webp';
+import imgMachinery from '../assets/process-machinery.webp';
+import imgPellets from '../assets/process-pellets.webp';
+
+// Proof points: only facts the company already states, no invented figures.
+const proof = [
+  { icon: 'flag', title: 'NBAP 2023–2030', text: "Aligned with Malaysia's National Biomass Action Plan" },
+  { icon: 'leaf', title: 'Palm residue feedstock', text: 'Empty fruit bunches and kernel shells from palm oil mills' },
+  { icon: 'flame', title: 'Higher-carbon fuels', text: 'Carbon black pellets and carbonized PKS' },
+  { icon: 'factory', title: 'Power-plant ready', text: 'Fuel and solutions for biomass power generation' },
+] as const;
+
+const steps = [
+  { img: imgEfb, title: 'Collect', text: 'Empty fruit bunches and palm kernel shells are sourced from palm oil mills: residues that would otherwise go to waste.' },
+  { img: imgMachinery, title: 'Process', text: 'Fibre is shredded, dried and pelleted, and kernel shells are carbonized, under controlled conditions.' },
+  { img: imgPellets, title: 'Supply', text: 'Finished fuels are graded and delivered to power plants and industrial users.' },
+];
+---
+<Base>
+  <!-- 1. Hero: mission & credibility -->
+  <section class="hero">
+    <svg class="blob blob-1" viewBox="0 0 600 600" aria-hidden="true"><path d="M421 87c64 44 118 120 113 196-5 77-69 153-142 196-73 44-155 55-219 22S65 386 59 309c-6-77 30-157 92-205 62-47 206-61 270-17z" /></svg>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">A Green Energy Company</p>
+        <h1>Turning palm biomass into <span class="hl">clean, reliable energy.</span></h1>
+        <p class="lead">
+          GemX Biomass produces EFB pellets, carbon black pellets and carbonized palm kernel shell (PKS) for
+          power plants and industry.
+        </p>
+        <div class="actions">
+          <a href="/contact-us/" class="btn">Get a Quote</a>
+          <a href="/services/" class="btn btn-ghost">View products</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <Image src={heroImg} alt="Close-up of biomass pellets" class="pv-img" widths={[480, 805]} sizes="(max-width: 960px) 100vw, 45vw" loading="eager" fetchpriority="high" format="webp" quality={80} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Proof -->
+  <section class="proof" aria-label="Why GemX">
+    <div class="container proof-grid">
+      {proof.map((p) => (
+        <div class="proof-item">
+          <span class="proof-icon"><Icon name={p.icon} /></span>
+          <div>
+            <strong>{p.title}</strong>
+            <span>{p.text}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Solution overview -->
+  <section class="section">
+    <div class="container split reveal">
+      <div>
+        <p class="eyebrow">About GemX</p>
+        <h2>Unlocking the potential of biomass waste</h2>
+      </div>
+      <div>
+        <p>
+          Palm oil milling leaves behind large volumes of empty fruit bunches and kernel shells. Our team applies biomass processing
+          technology to turn that waste into dependable fuel, reducing landfill and open burning while giving
+          power producers a renewable alternative to coal.
+        </p>
+        <p>
+          From sourcing and washing to drying and pelleting, we focus on consistent quality so our products meet
+          the requirements of power plants and industrial users.
+        </p>
+      </div>
+    </div>
+    <ol class="container steps" aria-label="How our pellets are made">
+      {steps.map((s, i) => (
+        <li class="step reveal" style={`--d:${i * 80}ms`}>
+          <Image src={s.img} alt="" widths={[400, 680]} sizes="(max-width: 960px) 100vw, 33vw" format="webp" quality={75} />
+          <div class="step-body">
+            <span class="product-num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section section-alt">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c240-40 480-40 720-10s480 30 720-10V0H0z" /></svg>
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">What we supply</p>
+          <h2>Sustainable biomass solutions</h2>
+        </div>
+        <a href="/services/" class="link-arrow">All products <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="card-grid">
+        {products.map((p, i) => (
+          <a class="card reveal" style={`--d:${i * 60}ms`} href={`/services/#${p.slug}`}>
+            <ProductVisual image={p.image} alt={p.name} sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 25vw" />
+            <div class="card-body">
+              <h3>{p.name}</h3>
+              <p>{p.short}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Clear CTA path -->
+  <section class="section">
+    <div class="container cta reveal" style="--cta-img:url(/images/sustainability.webp)">
+      <div>
+        <h2>Looking for a reliable biomass supplier?</h2>
+        <p>Tell us your volume, specification and delivery port. We'll reply with a quotation.</p>
+      </div>
+      <a href="/contact-us/" class="btn btn-light">Get a Quote</a>
+    </div>
+  </section>
+</Base>

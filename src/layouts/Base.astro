@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label={`${site.name} home`}><Logo /></a>
+        <button class="nav-burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          ))}
+          <a href="/contact-us/" class="btn btn-sm">Get a Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <Logo light />
+          <p class="muted-light">
+            Turning palm biomass waste into sustainable, reliable and affordable energy.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.phone && <li><a href={`tel:${site.phone.replace(/\s|-/g, '')}`}>{site.phone}</a></li>}
+            <li>{site.address[0]}<br />{site.address[1]}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {year} {site.name}. All rights reserved.</span>
+      </div>
+    </footer>
+    {site.whatsapp && (
+      <a class="wa-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+    )}
+    <script>
+      // Mobile menu
+      const burger = document.querySelector<HTMLButtonElement>('.nav-burger');
+      const navEl = document.getElementById('site-nav');
+      burger?.addEventListener('click', () => {
+        const open = burger.getAttribute('aria-expanded') !== 'true';
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navEl?.classList.toggle('open', open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navEl?.classList.contains('open')) { burger?.click(); burger?.focus(); }
+      });
+      // Subtle scroll reveal: content stays visible without JS or with reduced motion
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-on');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

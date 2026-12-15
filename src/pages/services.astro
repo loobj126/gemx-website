@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductVisual from '../components/ProductVisual.astro';
+import { products } from '../data/site';
+---
+<Base title="Products & Services" description="EFB carbon black pellets, carbonized palm kernel shell (PKS), EFB pellets and biomass power plant solutions from GemX Biomass.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Products & Services</p>
+      <h1>Biomass fuels for clean energy</h1>
+      <p class="lead">
+        We specialise in empty fruit bunch (EFB) pellets, carbon black pellets and carbonized palm kernel shell (PKS), supplying efficient
+        biomass products for power plants and other low-carbon applications.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container products">
+      {products.map((p, i) => (
+        <article class:list={['product', 'reveal', { flip: i % 2 === 1 }]} id={p.slug}>
+          <ProductVisual image={p.image} alt={p.name} eager={i === 0} />
+          <div>
+            <span class="product-num">0{i + 1}</span>
+            <h2>{p.name}</h2>
+            <p>{p.body}</p>
+            <ul class="ticks">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+            <a href={`/contact-us/?product=${encodeURIComponent(p.name)}`} class="btn btn-sm">Enquire about {p.name}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta reveal">
+      <div>
+        <h2>Need a specification sheet or sample?</h2>
+        <p>Our team can share product specifications and arrange samples for qualified buyers.</p>
+      </div>
+      <a href="/contact-us/" class="btn btn-light">Get in touch</a>
+    </div>
+  </section>
+</Base>

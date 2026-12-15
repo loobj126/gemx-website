@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, products } from '../data/site';
+import Icon from '../components/Icon.astro';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&t=m&z=15&output=embed`;
+---
+<Base title="Contact Us" description="Contact GemX Biomass in Petaling Jaya, Selangor for biomass pellet quotations, specifications and samples.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk biomass</h1>
+      <p class="lead">Questions, quotations or samples: send us a message and our sales team will reply.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <div class="info-block">
+          <h3><Icon name="mail" /> Email</h3>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        {site.phone && (
+          <div class="info-block">
+            <h3><Icon name="phone" /> Phone</h3>
+            <a href={`tel:${site.phone.replace(/\s|-/g, '')}`}>{site.phone}</a>
+          </div>
+        )}
+        {site.whatsapp && (
+          <div class="info-block">
+            <h3>WhatsApp</h3>
+            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">Chat with us</a>
+          </div>
+        )}
+        <div class="info-block">
+          <h3><Icon name="pin" /> Office</h3>
+          <p>{site.address[0]}<br />{site.address[1]}</p>
+        </div>
+        <iframe class="map" src={mapSrc} loading="lazy" title="GemX Biomass office location" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <form class="contact-form" id="contact-form" data-email={site.email} novalidate>
+        <h2>Request a quote</h2>
+        <p class="form-note">Fields marked * are required.</p>
+        <div class="row">
+          <div class="field">
+            <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" required maxlength="100" autocomplete="name" aria-describedby="e-name" />
+            <p class="field-error" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" maxlength="150" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" aria-describedby="e-email" />
+            <p class="field-error" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="product">Product of interest</label>
+          <select name="product" id="product">
+            <option value="">General enquiry</option>
+            {products.map((p) => <option>{p.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="5000" placeholder="Volume, specification, delivery port…" aria-describedby="e-message"></textarea>
+          <p class="field-error" id="e-message"></p>
+        </div>
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Website</label>
+          <input id="f-website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="light"></div>}
+        <button class="btn" type="submit" id="f-submit">Send enquiry</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </div>
+  </section>
+  {turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const btn = document.getElementById('f-submit') as HTMLButtonElement;
+    const status = document.getElementById('form-status') as HTMLDivElement;
+    const pre = new URLSearchParams(location.search).get('product');
+    if (pre) (document.getElementById('product') as HTMLSelectElement).value = pre;
+
+    const fields = ['name', 'email', 'message'] as const;
+    const setError = (name: string, msg: string) => {
+      const input = form.elements.namedItem(name) as HTMLInputElement | null;
+      const el = document.getElementById(`e-${name}`);
+      if (!input || !el) return;
+      el.textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+    const validate = () => {
+      const d = new FormData(form);
+      const errs: Record<string, string> = {};
+      if (!String(d.get('name') || '').trim()) errs.name = 'Please enter your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.get('email') || '').trim())) errs.email = 'Please enter a valid email address.';
+      if (String(d.get('message') || '').trim().length < 10) errs.message = 'Please tell us a little more (at least 10 characters).';
+      fields.forEach((f) => setError(f, errs[f] || ''));
+      return errs;
+    };
+    fields.forEach((f) => (form.elements.namedItem(f) as HTMLInputElement).addEventListener('blur', () => {
+      if ((form.elements.namedItem(f) as HTMLInputElement).getAttribute('aria-invalid') === 'true') validate();
+    }));
+
+    const showStatus = (kind: 'ok' | 'error' | 'busy', html: string) => {
+      status.className = `form-status ${kind}`;
+      status.innerHTML = html;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errs = validate();
+      const first = Object.keys(errs)[0];
+      if (first) { (form.elements.namedItem(first) as HTMLElement).focus(); showStatus('error', 'Please check the highlighted fields.'); return; }
+
+      const d = new FormData(form);
+      const payload: Record<string, string> = {};
+      d.forEach((v, k) => (payload[k === 'cf-turnstile-response' ? 'turnstile' : k] = String(v)));
+
+      btn.disabled = true; btn.textContent = 'Sending…';
+      showStatus('busy', '');
+      try {
+        const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) {
+          form.reset();
+          showStatus('ok', '<strong>Thank you, your enquiry has been sent.</strong> Our sales team will reply by email soon.');
+          status.focus();
+        } else {
+          if (out.fields) Object.entries(out.fields).forEach(([k, v]) => setError(k, String(v)));
+          throw new Error(out.error || 'Something went wrong.');
+        }
+      } catch (err) {
+        const email = form.dataset.email;
+        showStatus('error', `${(err as Error).message} You can also email us at <a href="mailto:${email}">${email}</a>.`);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send enquiry';
+        (window as any).turnstile?.reset?.();
+      }
+    });
+  </script>
+</Base>

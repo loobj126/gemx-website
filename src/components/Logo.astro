@@ -1,0 +1,7 @@
+---
+import { site } from '../data/site';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+const src = light ? site.logoLight : site.logo;
+---
+<img src={src} alt={`${site.name} – a Green Energy Company`} class="logo-img" width="132" height="44" />

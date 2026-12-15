@@ -12,14 +12,14 @@ import imgPellets from '../assets/process-pellets.webp';
 // Proof points: only facts the company already states, no invented figures.
 const proof = [
   { icon: 'flag', title: 'NBAP 2023–2030', text: "Aligned with Malaysia's National Biomass Action Plan" },
-  { icon: 'leaf', title: 'Palm residue feedstock', text: 'Empty fruit bunches and kernel shells from palm oil mills' },
-  { icon: 'flame', title: 'Higher-carbon fuels', text: 'Carbon black pellets and carbonized PKS' },
+  { icon: 'leaf', title: 'Agricultural residues', text: 'Palm EFB, palm kernel shell and coconut shell' },
+  { icon: 'flame', title: 'Higher-carbon fuels', text: 'Carbon black pellets, carbonized PKS and coconut shell' },
   { icon: 'factory', title: 'Power-plant ready', text: 'Fuel and solutions for biomass power generation' },
 ] as const;
 
 const steps = [
-  { img: imgEfb, title: 'Collect', text: 'Empty fruit bunches and palm kernel shells are sourced from palm oil mills: residues that would otherwise go to waste.' },
-  { img: imgMachinery, title: 'Process', text: 'Fibre is shredded, dried and pelleted, and kernel shells are carbonized, under controlled conditions.' },
+  { img: imgEfb, title: 'Collect', text: 'Empty fruit bunches, palm kernel shells and coconut shells are sourced from mills and processors: residues that would otherwise go to waste.' },
+  { img: imgMachinery, title: 'Process', text: 'Fibre is shredded, dried and pelleted, and shells are carbonized, under controlled conditions.' },
   { img: imgPellets, title: 'Supply', text: 'Finished fuels are graded and delivered to power plants and industrial users.' },
 ];
 ---
@@ -30,10 +30,10 @@ const steps = [
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">A Green Energy Company</p>
-        <h1>Turning palm biomass into <span class="hl">clean, reliable energy.</span></h1>
+        <h1>Turning biomass waste into <span class="hl">clean, reliable energy.</span></h1>
         <p class="lead">
-          GemX Biomass produces EFB pellets, carbon black pellets and carbonized palm kernel shell (PKS) for
-          power plants and industry.
+          GemX Biomass produces EFB pellets, carbon black pellets, and carbonized palm kernel shell (PKS) and
+          coconut shell for power plants and industry.
         </p>
         <div class="actions">
           <a href="/contact-us/" class="btn">Get a Quote</a>
@@ -107,7 +107,7 @@ const steps = [
       <div class="card-grid">
         {products.map((p, i) => (
           <a class="card reveal" style={`--d:${i * 60}ms`} href={`/services/#${p.slug}`}>
-            <ProductVisual image={p.image} alt={p.name} sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 25vw" />
+            <ProductVisual image={p.image} alt={p.name} sizes="(max-width: 760px) 100vw, (max-width: 960px) 50vw, 20vw" />
             <div class="card-body">
               <h3>{p.name}</h3>
               <p>{p.short}</p>

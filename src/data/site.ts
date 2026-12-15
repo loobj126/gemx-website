@@ -3,6 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import imgCarbon from '../assets/product-carbon-black-pellet.webp';
 import imgPks from '../assets/product-carbonized-pks.webp';
+import imgCoconut from '../assets/product-carbonized-coconut-shell.webp';
 import imgEfb from '../assets/product-efb-pellets.webp';
 import imgPlant from '../assets/product-power-plant.webp';
 
@@ -11,7 +12,7 @@ export const site = {
   shortName: 'GEMX',
   tagline: 'Sustainable BioEnergy from Malaysian biomass',
   description:
-    'GemX Biomass produces empty fruit bunch (EFB) pellets, carbon black pellets and carbonized palm kernel shell (PKS) for clean energy, supplying power plants and industry.',
+    'GemX Biomass produces empty fruit bunch (EFB) pellets, carbon black pellets, carbonized palm kernel shell (PKS) and carbonized coconut shell for clean energy, supplying power plants and industry.',
   email: 'sales@gemx.com.my',
   phone: '', // e.g. '+60 12-345 6789' — leave empty to hide
   whatsapp: '', // digits only, e.g. '60123456789' — leave empty to hide
@@ -54,6 +55,15 @@ export const products: Product[] = [
       'Palm kernel shell (PKS) is the hard shell left after palm kernels are extracted at the mill. Carbonizing it in a low-oxygen kiln drives off moisture and volatile matter, leaving a dense, high-carbon charcoal for use as a solid fuel or as feedstock for activated carbon.',
     points: ['Made from palm kernel shell', 'Carbonized for higher carbon content', 'Solid fuel and activated-carbon feedstock'],
     image: imgPks,
+  },
+  {
+    slug: 'carbonized-coconut-shell',
+    name: 'Carbonized Coconut Shell',
+    short: 'Hard, dense charcoal made from coconut shell.',
+    body:
+      'Coconut shells left over from coconut processing are carbonized in a low-oxygen kiln, turning them into a hard, dense charcoal. It is used as a solid fuel and is a widely used raw material for producing activated carbon.',
+    points: ['Made from coconut shell', 'Hard, dense charcoal', 'Solid fuel and activated-carbon feedstock'],
+    image: imgCoconut,
   },
   {
     slug: 'efb-pellets',
